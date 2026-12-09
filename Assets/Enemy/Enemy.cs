@@ -15,6 +15,10 @@ public class Enemy : MonoBehaviour
     {
         transform.position += Vector3.up * Time.deltaTime * speed;
     }
+        public void SetSpeedMultiplier(float multiplier)
+    {
+        speed *= multiplier;
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {

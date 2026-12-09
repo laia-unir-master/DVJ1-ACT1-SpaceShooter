@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -9,20 +10,27 @@ public class GameManager : MonoBehaviour
     [Header("UI")]
     [SerializeField] private TMP_Text scoreText;
     [SerializeField] private TMP_Text livesText;
+    [SerializeField] private TMP_Text roundText;
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private TMP_Text finalScoreText;
 
-    private int score = 0;
+    [Space]
+    [Header("Rounds")]
+    [SerializeField] private float roundTextDuration = 2f;
 
-    void Awake()
+    private int score = 0;
+    private int currentRound = 0;
+
+        void Awake()
     {
         Instance = this;
         Time.timeScale = 1f;
+        gameOverPanel.SetActive(false);
+        roundText.gameObject.SetActive(false);
     }
 
     void Start()
     {
-        gameOverPanel.SetActive(false);
         UpdateScoreText();
     }
 
@@ -37,10 +45,24 @@ public class GameManager : MonoBehaviour
         livesText.text = "Vidas: " + lives;
     }
 
+    public void ShowRound(int round)
+    {
+        currentRound = round;
+        StartCoroutine(ShowRoundCoroutine());
+    }
+
+    IEnumerator ShowRoundCoroutine()
+    {
+        roundText.text = "RONDA " + currentRound;
+        roundText.gameObject.SetActive(true);
+        yield return new WaitForSeconds(roundTextDuration);
+        roundText.gameObject.SetActive(false);
+    }
+
     public void GameOver()
     {
         Time.timeScale = 0f;
-        finalScoreText.text = "Puntos: " + score;
+        finalScoreText.text = "Ronda " + currentRound + "\nPuntos: " + score;
         gameOverPanel.SetActive(true);
     }
 
