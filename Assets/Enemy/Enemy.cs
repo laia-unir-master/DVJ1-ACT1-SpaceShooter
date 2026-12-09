@@ -50,6 +50,7 @@ public class Enemy : MonoBehaviour
         if (other.CompareTag("PlayerShot"))
         {
             GameManager.Instance.AddScore(points);
+            GameManager.Instance.TryDropPowerUp(transform.position);
             Destroy(gameObject);
         }
         else if (other.CompareTag("Player"))

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,6 +12,7 @@ public class TwinBee : MonoBehaviour
     [Header("Shot")]
     [SerializeField] GameObject shotPrefab;
     [SerializeField] Transform shotPosition;
+    [SerializeField] private float tripleShotAngle = 15f;            
 
     [Space]
     [Header("Bomb")]
@@ -25,6 +27,8 @@ public class TwinBee : MonoBehaviour
     Vector2 rawMovement;
     bool mustShoot = false;
     int currentBombs;
+    bool hasTripleShot = false;                                     
+    Coroutine tripleShotCoroutine;                                    
 
     Vector2 minBounds;
     Vector2 maxBounds;
@@ -49,7 +53,7 @@ public class TwinBee : MonoBehaviour
         if (mustShoot)
         {
             mustShoot = false;
-            Instantiate(shotPrefab, shotPosition.position, Quaternion.identity);
+            Shoot();                                                 
         }
     }
 
@@ -89,6 +93,40 @@ public class TwinBee : MonoBehaviour
     private void OnShot(InputAction.CallbackContext ctx)
     {
         mustShoot = true;
+    }
+
+    private void Shoot()                                             
+    {
+        Instantiate(shotPrefab, shotPosition.position, Quaternion.identity);
+
+        if (hasTripleShot)
+        {
+            Instantiate(shotPrefab, shotPosition.position, Quaternion.Euler(0f, 0f, tripleShotAngle));
+            Instantiate(shotPrefab, shotPosition.position, Quaternion.Euler(0f, 0f, -tripleShotAngle));
+        }
+    }
+
+    public void ActivateTripleShot(float duration)                   
+    {
+        if (tripleShotCoroutine != null)
+        {
+            StopCoroutine(tripleShotCoroutine);
+        }
+        tripleShotCoroutine = StartCoroutine(TripleShotCoroutine(duration));
+    }
+
+    IEnumerator TripleShotCoroutine(float duration)                   
+    {
+        hasTripleShot = true;
+        yield return new WaitForSeconds(duration);
+        hasTripleShot = false;
+        tripleShotCoroutine = null;
+    }
+
+    public void AddBomb()                                             
+    {
+        currentBombs++;
+        GameManager.Instance.UpdateBombs(currentBombs);
     }
 
     private void OnBomb(InputAction.CallbackContext ctx)

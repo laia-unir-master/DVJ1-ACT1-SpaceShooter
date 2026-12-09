@@ -5,17 +5,25 @@ public class PlayerHealth : MonoBehaviour
 {
     [Header("Health")]
     [SerializeField] private int maxLives = 3;
+    [SerializeField] private int livesCap = 5;
     [SerializeField] private float invulnerabilityTime = 1.5f;
     [SerializeField] private float blinkInterval = 0.1f;
 
+    [Space]
+    [Header("Shield")]
+    [SerializeField] private GameObject shieldVisual;
+
     private int currentLives;
     private bool isInvulnerable = false;
+    private bool isShielded = false;
     private SpriteRenderer spriteRenderer;
+    private Coroutine shieldCoroutine;
 
     void Awake()
     {
-        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
         currentLives = maxLives;
+        shieldVisual.SetActive(false);
     }
 
     void Start()
@@ -33,7 +41,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage()
     {
-        if (isInvulnerable) return;
+        if (isInvulnerable || isShielded) return;
 
         currentLives--;
         GameManager.Instance.UpdateLives(currentLives);
@@ -46,6 +54,34 @@ public class PlayerHealth : MonoBehaviour
         {
             StartCoroutine(InvulnerabilityCoroutine());
         }
+    }
+
+    public void AddLife()
+    {
+        if (currentLives < livesCap)
+        {
+            currentLives++;
+            GameManager.Instance.UpdateLives(currentLives);
+        }
+    }
+
+    public void ActivateShield(float duration)
+    {
+        if (shieldCoroutine != null)
+        {
+            StopCoroutine(shieldCoroutine);
+        }
+        shieldCoroutine = StartCoroutine(ShieldCoroutine(duration));
+    }
+
+    IEnumerator ShieldCoroutine(float duration)
+    {
+        isShielded = true;
+        shieldVisual.SetActive(true);
+        yield return new WaitForSeconds(duration);
+        isShielded = false;
+        shieldVisual.SetActive(false);
+        shieldCoroutine = null;
     }
 
     IEnumerator InvulnerabilityCoroutine()

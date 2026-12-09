@@ -25,6 +25,10 @@ public class GameManager : MonoBehaviour
     [Header("Bomb")]
     [SerializeField] private float bombFlashDuration = 0.4f;
     [SerializeField] private float bombFlashMaxAlpha = 0.8f;
+        [Space]
+    [Header("PowerUps")]
+    [SerializeField] private GameObject[] powerUpPrefabs;
+    [SerializeField, Range(0f, 1f)] private float powerUpDropChance = 0.15f;
 
     private int score = 0;
     private int currentRound = 0;
@@ -111,5 +115,13 @@ public class GameManager : MonoBehaviour
     private void UpdateScoreText()
     {
         scoreText.text = "Puntos: " + score;
+    }
+    public void TryDropPowerUp(Vector3 position)
+    {
+        if (powerUpPrefabs.Length == 0) return;
+        if (Random.value > powerUpDropChance) return;
+
+        GameObject prefab = powerUpPrefabs[Random.Range(0, powerUpPrefabs.Length)];
+        Instantiate(prefab, position, Quaternion.identity);
     }
 }
