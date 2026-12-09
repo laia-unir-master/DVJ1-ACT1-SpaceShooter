@@ -2,20 +2,27 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    [SerializeField] private float speed = -10f;
+    [Header("Enemy")]
+    [SerializeField] protected float speed = -3f;
     [SerializeField] private float lifeTime = 10f;
     [SerializeField] private int points = 100;
 
-    void Start()
+    protected virtual void Start()
     {
         Destroy(gameObject, lifeTime);
     }
 
     void Update()
     {
+        Move();
+    }
+
+    protected virtual void Move()
+    {
         transform.position += Vector3.up * Time.deltaTime * speed;
     }
-        public void SetSpeedMultiplier(float multiplier)
+
+    public virtual void SetSpeedMultiplier(float multiplier)
     {
         speed *= multiplier;
     }
