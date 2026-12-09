@@ -13,6 +13,10 @@ public class TwinBee : MonoBehaviour
     [SerializeField] Transform shotPosition;
 
     [Space]
+    [Header("Bomb")]
+    [SerializeField] private int maxBombs = 3;
+
+    [Space]
     [Header("InputActions")]
     [SerializeField] InputActionReference move;
     [SerializeField] InputActionReference shot;
@@ -20,6 +24,7 @@ public class TwinBee : MonoBehaviour
 
     Vector2 rawMovement;
     bool mustShoot = false;
+    int currentBombs;
 
     Vector2 minBounds;
     Vector2 maxBounds;
@@ -29,6 +34,9 @@ public class TwinBee : MonoBehaviour
         Camera mainCamera = Camera.main;
         minBounds = mainCamera.ViewportToWorldPoint(new Vector3(0f, 0f, 0f));
         maxBounds = mainCamera.ViewportToWorldPoint(new Vector3(1f, 1f, 0f));
+
+        currentBombs = maxBombs;
+        GameManager.Instance.UpdateBombs(currentBombs);
     }
 
     void Update()
@@ -56,6 +64,7 @@ public class TwinBee : MonoBehaviour
         move.action.canceled += OnMove;
 
         shot.action.started += OnShot;
+        bomb.action.started += OnBomb;
     }
 
     void OnDisable()
@@ -69,6 +78,7 @@ public class TwinBee : MonoBehaviour
         move.action.canceled -= OnMove;
 
         shot.action.started -= OnShot;
+        bomb.action.started -= OnBomb;
     }
 
     private void OnMove(InputAction.CallbackContext ctx)
@@ -79,5 +89,31 @@ public class TwinBee : MonoBehaviour
     private void OnShot(InputAction.CallbackContext ctx)
     {
         mustShoot = true;
+    }
+
+    private void OnBomb(InputAction.CallbackContext ctx)
+    {
+        if (currentBombs <= 0) return;
+
+        currentBombs--;
+        GameManager.Instance.UpdateBombs(currentBombs);
+        UseBomb();
+    }
+
+    private void UseBomb()
+    {
+        GameManager.Instance.PlayBombFlash();
+
+        Enemy[] enemies = FindObjectsByType<Enemy>();
+        foreach (Enemy enemy in enemies)
+        {
+            enemy.DestroyByBomb();
+        }
+
+        EnemyShot[] enemyShots = FindObjectsByType<EnemyShot>();
+        foreach (EnemyShot enemyShot in enemyShots)
+        {
+            Destroy(enemyShot.gameObject);
+        }
     }
 }

@@ -39,6 +39,11 @@ public class Enemy : MonoBehaviour
     {
         return player != null && player.gameObject.activeInHierarchy;
     }
+    public void DestroyByBomb()
+    {
+        GameManager.Instance.AddScore(points);
+        Destroy(gameObject);
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
