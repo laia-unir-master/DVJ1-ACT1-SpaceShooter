@@ -7,9 +7,17 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float lifeTime = 10f;
     [SerializeField] private int points = 100;
 
+    protected Transform player;
+
     protected virtual void Start()
     {
         Destroy(gameObject, lifeTime);
+
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+        if (playerObject != null)
+        {
+            player = playerObject.transform;
+        }
     }
 
     void Update()
@@ -27,12 +35,21 @@ public class Enemy : MonoBehaviour
         speed *= multiplier;
     }
 
+    protected bool IsPlayerAlive()
+    {
+        return player != null && player.gameObject.activeInHierarchy;
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("PlayerShot"))
         {
             GameManager.Instance.AddScore(points);
+            Destroy(gameObject);
         }
-        Destroy(gameObject);
+        else if (other.CompareTag("Player"))
+        {
+            Destroy(gameObject);
+        }
     }
 }

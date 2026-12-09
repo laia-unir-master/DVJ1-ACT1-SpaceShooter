@@ -167,6 +167,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyInstantiator
   enemyPrefabs:
   - {fileID: 3331887655572710140, guid: 3adf0e001d5f7bf4b8991a9df3e0489f, type: 3}
+  - {fileID: 3331887655572710140, guid: f46989ef4f8296341a9dbe934636e480, type: 3}
+  - {fileID: 3331887655572710140, guid: 9ad87744d591723438ddf3de2416665b, type: 3}
+  - {fileID: 3331887655572710140, guid: b6f87e96c5e8a9044a00320630d87101, type: 3}
   topLeft: {fileID: 2038682414}
   bottomRight: {fileID: 1125305137}
   baseEnemiesPerRound: 5
