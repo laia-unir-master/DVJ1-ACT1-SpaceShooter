@@ -18,6 +18,11 @@ public class PlayerHealth : MonoBehaviour
         currentLives = maxLives;
     }
 
+    void Start()
+    {
+        GameManager.Instance.UpdateLives(currentLives);
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Enemy"))
@@ -31,7 +36,7 @@ public class PlayerHealth : MonoBehaviour
         if (isInvulnerable) return;
 
         currentLives--;
-        Debug.Log("Vidas restantes: " + currentLives);
+        GameManager.Instance.UpdateLives(currentLives);
 
         if (currentLives <= 0)
         {
@@ -60,7 +65,7 @@ public class PlayerHealth : MonoBehaviour
 
     private void Die()
     {
-        Debug.Log("Game Over");
         gameObject.SetActive(false);
+        GameManager.Instance.GameOver();
     }
 }
