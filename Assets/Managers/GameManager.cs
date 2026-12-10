@@ -52,6 +52,11 @@ public class GameManager : MonoBehaviour
         score += points;
         UpdateScoreText();
     }
+    public void RemoveScore(int points)
+    {
+        score = Mathf.Max(0, score - points);
+        UpdateScoreText();
+    }
 
     public void UpdateLives(int lives)
     {

@@ -7,7 +7,13 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float lifeTime = 10f;
     [SerializeField] private int points = 100;
 
+    [Space]
+    [Header("Escape")]
+    [SerializeField] private int escapePenalty = 50;
+    [SerializeField] private float escapeMargin = 1f;
+
     protected Transform player;
+    private float bottomLimit;
 
     protected virtual void Start()
     {
@@ -18,16 +24,28 @@ public class Enemy : MonoBehaviour
         {
             player = playerObject.transform;
         }
+
+        bottomLimit = Camera.main.ViewportToWorldPoint(Vector3.zero).y - escapeMargin;
     }
 
     void Update()
     {
         Move();
+        CheckEscaped();
     }
 
     protected virtual void Move()
     {
         transform.position += Vector3.up * Time.deltaTime * speed;
+    }
+
+    private void CheckEscaped()
+    {
+        if (transform.position.y < bottomLimit)
+        {
+            GameManager.Instance.RemoveScore(escapePenalty);
+            Destroy(gameObject);
+        }
     }
 
     public virtual void SetSpeedMultiplier(float multiplier)
@@ -39,6 +57,7 @@ public class Enemy : MonoBehaviour
     {
         return player != null && player.gameObject.activeInHierarchy;
     }
+
     public void DestroyByBomb()
     {
         GameManager.Instance.AddScore(points);
