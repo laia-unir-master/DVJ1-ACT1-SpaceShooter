@@ -206,6 +206,9 @@ MonoBehaviour:
   speed: -3
   lifeTime: 10
   points: 100
+  escapePenalty: 50
+  escapeMargin: 1
+  explosionPrefab: {fileID: 6969239426494016996, guid: fd0a0e087229e634ab3fc52b1edd0e40, type: 3}
   chaseSpeed: 4
   chaseTime: 2.5
 --- !u!1 &4543991730679743862

@@ -207,6 +207,9 @@ MonoBehaviour:
   speed: -3
   lifeTime: 12
   points: 250
+  escapePenalty: 50
+  escapeMargin: 1
+  explosionPrefab: {fileID: 6969239426494016996, guid: fd0a0e087229e634ab3fc52b1edd0e40, type: 3}
   enemyShotPrefab: {fileID: 1808784684818902304, guid: 8d930c9d3ce1f7d4dbce85da31a0d60f, type: 3}
   shotPosition: {fileID: 6160678692223072533}
   fireRate: 1.5

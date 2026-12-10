@@ -12,6 +12,10 @@ public class Enemy : MonoBehaviour
     [SerializeField] private int escapePenalty = 50;
     [SerializeField] private float escapeMargin = 1f;
 
+    [Space]
+    [Header("Effects")]
+    [SerializeField] private GameObject explosionPrefab;
+
     protected Transform player;
     private float bottomLimit;
 
@@ -61,6 +65,15 @@ public class Enemy : MonoBehaviour
     public void DestroyByBomb()
     {
         GameManager.Instance.AddScore(points);
+        Explode();
+    }
+
+    private void Explode()
+    {
+        if (explosionPrefab != null)
+        {
+            Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+        }
         Destroy(gameObject);
     }
 
@@ -70,11 +83,11 @@ public class Enemy : MonoBehaviour
         {
             GameManager.Instance.AddScore(points);
             GameManager.Instance.TryDropPowerUp(transform.position);
-            Destroy(gameObject);
+            Explode();
         }
         else if (other.CompareTag("Player"))
         {
-            Destroy(gameObject);
+            Explode();
         }
     }
 }
