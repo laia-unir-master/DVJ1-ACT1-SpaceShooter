@@ -810,7 +810,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_BackGroundColor: {r: 0.101960786, g: 0.043137256, b: 0.13333334, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -1995,7 +1995,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '/WASD / Joystick: mover - Click / A: disparar - Space / East: Bomba
+  m_text: 'WASD / Joystick: mover - Click / A: disparar - Space / East: Bomba - Esc / Start: Pausa
 
 '
   m_isRightToLeft: 0
@@ -3471,6 +3471,63 @@ MonoBehaviour:
   - {fileID: 607612488149432365, guid: 73077506448068e4fad0687e5f97b0cc, type: 3}
   - {fileID: 607612488149432365, guid: 3b6a281db5904354483e4262d9c4157c, type: 3}
   powerUpDropChance: 0.15
+--- !u!1001 &6593944300718049017
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5620634473499595841, guid: 463b2d28c12a0054ca760cc71f13c216, type: 3}
+      propertyPath: m_Name
+      value: Starfield
+      objectReference: {fileID: 0}
+    - target: {fileID: 9053333472713757328, guid: 463b2d28c12a0054ca760cc71f13c216, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9053333472713757328, guid: 463b2d28c12a0054ca760cc71f13c216, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9053333472713757328, guid: 463b2d28c12a0054ca760cc71f13c216, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9053333472713757328, guid: 463b2d28c12a0054ca760cc71f13c216, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9053333472713757328, guid: 463b2d28c12a0054ca760cc71f13c216, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9053333472713757328, guid: 463b2d28c12a0054ca760cc71f13c216, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9053333472713757328, guid: 463b2d28c12a0054ca760cc71f13c216, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9053333472713757328, guid: 463b2d28c12a0054ca760cc71f13c216, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9053333472713757328, guid: 463b2d28c12a0054ca760cc71f13c216, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9053333472713757328, guid: 463b2d28c12a0054ca760cc71f13c216, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 463b2d28c12a0054ca760cc71f13c216, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3482,3 +3539,4 @@ SceneRoots:
   - {fileID: 447024490}
   - {fileID: 894651241}
   - {fileID: 2125643621}
+  - {fileID: 6593944300718049017}
