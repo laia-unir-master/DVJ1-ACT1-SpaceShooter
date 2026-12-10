@@ -12,7 +12,7 @@ public class TwinBee : MonoBehaviour
     [Header("Shot")]
     [SerializeField] GameObject shotPrefab;
     [SerializeField] Transform shotPosition;
-    [SerializeField] private float tripleShotAngle = 15f;            
+    [SerializeField] private float tripleShotAngle = 15f;
 
     [Space]
     [Header("Bomb")]
@@ -27,8 +27,8 @@ public class TwinBee : MonoBehaviour
     Vector2 rawMovement;
     bool mustShoot = false;
     int currentBombs;
-    bool hasTripleShot = false;                                     
-    Coroutine tripleShotCoroutine;                                    
+    bool hasTripleShot = false;
+    Coroutine tripleShotCoroutine;
 
     Vector2 minBounds;
     Vector2 maxBounds;
@@ -53,7 +53,7 @@ public class TwinBee : MonoBehaviour
         if (mustShoot)
         {
             mustShoot = false;
-            Shoot();                                                 
+            Shoot();
         }
     }
 
@@ -92,10 +92,11 @@ public class TwinBee : MonoBehaviour
 
     private void OnShot(InputAction.CallbackContext ctx)
     {
+        if (GameManager.Instance.IsPaused) return;
         mustShoot = true;
     }
 
-    private void Shoot()                                             
+    private void Shoot()
     {
         Instantiate(shotPrefab, shotPosition.position, Quaternion.identity);
 
@@ -106,7 +107,7 @@ public class TwinBee : MonoBehaviour
         }
     }
 
-    public void ActivateTripleShot(float duration)                   
+    public void ActivateTripleShot(float duration)
     {
         if (tripleShotCoroutine != null)
         {
@@ -115,7 +116,7 @@ public class TwinBee : MonoBehaviour
         tripleShotCoroutine = StartCoroutine(TripleShotCoroutine(duration));
     }
 
-    IEnumerator TripleShotCoroutine(float duration)                   
+    IEnumerator TripleShotCoroutine(float duration)
     {
         hasTripleShot = true;
         yield return new WaitForSeconds(duration);
@@ -123,19 +124,20 @@ public class TwinBee : MonoBehaviour
         tripleShotCoroutine = null;
     }
 
-    public void AddBomb()                                             
-    {
-        currentBombs++;
-        GameManager.Instance.UpdateBombs(currentBombs);
-    }
-
     private void OnBomb(InputAction.CallbackContext ctx)
     {
+        if (GameManager.Instance.IsPaused) return;
         if (currentBombs <= 0) return;
 
         currentBombs--;
         GameManager.Instance.UpdateBombs(currentBombs);
         UseBomb();
+    }
+
+    public void AddBomb()
+    {
+        currentBombs++;
+        GameManager.Instance.UpdateBombs(currentBombs);
     }
 
     private void UseBomb()
