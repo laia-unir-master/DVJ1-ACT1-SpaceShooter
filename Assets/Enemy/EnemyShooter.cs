@@ -34,6 +34,7 @@ public class EnemyShooter : Enemy
                 Vector3 direction = (player.position - shotPosition.position).normalized;
                 GameObject shotInstance = Instantiate(enemyShotPrefab, shotPosition.position, Quaternion.identity);
                 shotInstance.GetComponent<EnemyShot>().SetDirection(direction);
+                AudioManager.Instance.PlayEnemyShoot();
             }
         }
     }

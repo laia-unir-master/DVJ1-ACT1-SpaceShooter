@@ -107,6 +107,8 @@ public class TwinBee : MonoBehaviour
             animator.SetTrigger("Shoot");
         }
 
+        AudioManager.Instance.PlayShoot();
+
         Instantiate(shotPrefab, shotPosition.position, Quaternion.identity);
 
         if (hasTripleShot)

@@ -21,6 +21,7 @@ public abstract class PowerUp : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             Apply(other.gameObject);
+            AudioManager.Instance.PlayPowerUp();
             Destroy(gameObject);
         }
     }

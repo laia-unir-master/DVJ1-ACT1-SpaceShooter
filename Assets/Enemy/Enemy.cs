@@ -65,15 +65,21 @@ public class Enemy : MonoBehaviour
     public void DestroyByBomb()
     {
         GameManager.Instance.AddScore(points);
-        Explode();
+        Explode(false);
     }
 
-    private void Explode()
+    private void Explode(bool playSound)
     {
         if (explosionPrefab != null)
         {
             Instantiate(explosionPrefab, transform.position, Quaternion.identity);
         }
+
+        if (playSound)
+        {
+            AudioManager.Instance.PlayExplosion();
+        }
+
         Destroy(gameObject);
     }
 
@@ -83,11 +89,11 @@ public class Enemy : MonoBehaviour
         {
             GameManager.Instance.AddScore(points);
             GameManager.Instance.TryDropPowerUp(transform.position);
-            Explode();
+            Explode(true);
         }
         else if (other.CompareTag("Player"))
         {
-            Explode();
+            Explode(true);
         }
     }
 }

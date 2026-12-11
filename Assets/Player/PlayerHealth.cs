@@ -45,6 +45,7 @@ public class PlayerHealth : MonoBehaviour
 
         currentLives--;
         GameManager.Instance.UpdateLives(currentLives);
+        AudioManager.Instance.PlayHurt();
 
         if (currentLives <= 0)
         {

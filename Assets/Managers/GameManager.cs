@@ -100,6 +100,7 @@ public class GameManager : MonoBehaviour
 
     public void PlayBombFlash()
     {
+        AudioManager.Instance.PlayBomb();
         StartCoroutine(BombFlashCoroutine());
     }
 
@@ -162,6 +163,7 @@ public class GameManager : MonoBehaviour
         isPaused = true;
         Time.timeScale = 0f;
         pausePanel.SetActive(true);
+        AudioManager.Instance.SetMusicPaused(true);
     }
 
     public void Resume()
@@ -169,6 +171,7 @@ public class GameManager : MonoBehaviour
         isPaused = false;
         Time.timeScale = 1f;
         pausePanel.SetActive(false);
+        AudioManager.Instance.SetMusicPaused(false);
     }
 
     public void GameOver()
@@ -177,6 +180,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
         finalScoreText.text = "Ronda " + currentRound + "\nPuntos: " + score;
         gameOverPanel.SetActive(true);
+        AudioManager.Instance.PlayGameOver();
     }
 
     public void Restart()
