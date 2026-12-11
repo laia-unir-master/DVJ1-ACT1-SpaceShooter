@@ -19,6 +19,10 @@ public class TwinBee : MonoBehaviour
     [SerializeField] private int maxBombs = 3;
 
     [Space]
+    [Header("Animation")]
+    [SerializeField] private Animator animator;
+
+    [Space]
     [Header("InputActions")]
     [SerializeField] InputActionReference move;
     [SerializeField] InputActionReference shot;
@@ -98,6 +102,11 @@ public class TwinBee : MonoBehaviour
 
     private void Shoot()
     {
+        if (animator != null)
+        {
+            animator.SetTrigger("Shoot");
+        }
+
         Instantiate(shotPrefab, shotPosition.position, Quaternion.identity);
 
         if (hasTripleShot)
